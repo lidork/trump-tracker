@@ -1,0 +1,106 @@
+name: Update data and deploy
+
+on:
+  schedule:
+    # every day at 22:30 UTC (after the US market close, so prices are final)
+    - cron: '30 22 * * *'
+  workflow_dispatch:
+    inputs:
+      reparse:
+        description: 'Re-parse filings processed by an older parser version'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: update-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # price history and downloaded PDFs live in the Actions cache, not in git
+      - name: Restore caches
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/prices
+            .cache/pdf
+          key: data-cache-${{ github.run_id }}
+          restore-keys: data-cache-
+
+      - name: Check OGE for new filings
+        run: node scripts/update.mjs ${{ inputs.reparse && '--reparse' || '' }}
+
+      - name: Refresh the securities list (weekly)
+        run: node scripts/refresh-reference.mjs
+
+      - name: Build site data (prices, matching, totals)
+        run: node scripts/build.mjs
+
+      - name: Save caches
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/prices
+            .cache/pdf
+          key: data-cache-${{ github.run_id }}
+
+      - name: Commit new filings
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/filings data/filings.json data/reference
+          if git diff --cached --quiet; then
+            echo "No new filings."
+          else
+            git commit -m "data: update filings $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Open issues for filings that need review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node -e '
+            const r = require("./.update-report.json");
+            for (const f of r.review) console.log([f.id, f.label + " (" + f.fileName + ")", f.problems.join("; "), f.url].join("\t"));
+          ' | while IFS=$'\t' read -r id label problems url; do
+            title="Filing needs review: $label"
+            if [ -z "$(gh issue list --state all --search "$id in:body" --json number --jq '.[0].number')" ]; then
+              gh issue create --title "$title" --body "$(printf 'The daily update parsed a new filing but could not read all of it reliably.\n\n- Filing: %s\n- PDF: %s\n- Problems: %s\n- ID: %s\n\nThe rows are live on the site; check them against the PDF and fix `data/filings/%s.json` (set `"manual": true` on its entry in `data/filings.json` to stop the parser from overwriting it).' "$label" "$url" "$problems" "$id" "$id")"
+            fi
+          done
+
+      - name: Build site
+        run: npm run build
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

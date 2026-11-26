@@ -1,0 +1,39 @@
+export default function About() {
+  return (
+    <section className="hero prose">
+      <h1>How this works</h1>
+      <p>
+        The President files periodic transaction reports (OGE Form 278-T) listing securities bought or sold in his accounts. The Office of Government Ethics posts them as PDFs on its{' '}
+        <a href="https://extapps2.oge.gov/201/Presiden.nsf/President%20and%20Vice%20President%20Index?OpenView" target="_blank" rel="noreferrer">public index</a>.
+        This site checks that index every day and adds any new report.
+      </p>
+      <h2>Reading the PDFs</h2>
+      <p>
+        The reports are scanned paper forms. Most include a text layer produced by OCR, which is read by column position and cleaned up
+        (for example <code>ourchaso</code> → purchase, <code>9/2312026</code> → 9/23/2026). Cells that can't be read are re-checked with our own OCR. Pages with no text layer at all are flagged for manual review.
+        Rows can still contain errors — every row links back to the original PDF.
+      </p>
+      <h2>Identifying securities</h2>
+      <p>
+        Descriptions such as <code>FIDELITY NATL INFORMATIO</code> are matched to exchange listings by fuzzy name matching that tolerates OCR damage and broker abbreviations, plus a small list of manual corrections.
+        Municipal and corporate bonds have no ticker and are grouped as asset classes. Rows that can't be matched confidently are kept as “Unidentified”.
+      </p>
+      <h2>Dollar amounts</h2>
+      <p>
+        Filers only report a value range (e.g. $15,001 – $50,000). Totals use each range's midpoint, and the minimum and maximum are shown where useful.
+      </p>
+      <h2>Estimated gain or loss</h2>
+      <p>
+        For each stock or ETF trade, the price on the trade date is compared with the latest close. A purchase gains when the price has risen since; a sale “gains” when the price has fallen since
+        (a loss avoided). These are summed at the midpoint value, and again at the most and least favourable ends of each range for the best and worst case.
+        It is not the account's actual return: share counts, fees, dividends and positions held before the first report are unknown.
+      </p>
+      <h2>Caveats</h2>
+      <ul>
+        <li>Accounts are managed by third parties; trades are not necessarily directed by the President.</li>
+        <li>Some reports are filed late, so recent weeks may fill in later.</li>
+        <li>Not investment advice. Not affiliated with OGE or any government agency.</li>
+      </ul>
+    </section>
+  );
+}

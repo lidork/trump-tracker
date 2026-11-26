@@ -1,0 +1,35 @@
+{
+  "name": "trump-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dashboard of President Trump's disclosed securities transactions (OGE Form 278-T), updated daily.",
+  "type": "module",
+  "scripts": {
+    "update": "node scripts/update.mjs",
+    "build:data": "node scripts/build.mjs",
+    "dev": "vite",
+    "build": "vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lidork/trump-tracker.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.65",
+    "@vitejs/plugin-react": "^4.3.4",
+    "pdfjs-dist": "^4.10.38",
+    "tesseract.js": "^5.1.1",
+    "vite": "^5.4.11"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "recharts": "^2.13.3"
+  }
+}

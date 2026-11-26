@@ -1,0 +1,10 @@
+node_modules/
+dist/
+public/data/
+data/prices/
+.cache/
+.update-report.json
+.DS_Store
+*.log
+.claude/settings.local.json
+*.traineddata
