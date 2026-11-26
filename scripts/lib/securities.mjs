@@ -48,7 +48,7 @@ const ABBR = {
   INCORPORATED: 'INC', COMPANY: 'CO', LIMITED: 'LTD', WHSL: 'WHOLESALE', STRT: 'STREET', SLCT: 'SELECT', SCTR: 'SECTOR', INDSTL: 'INDUSTRIAL',
   DESIGNS: 'DESIGN', AUTOMOTIVE: 'AUTO', BRANDS: 'BRANDS', BK: 'BANK', BKS: 'BANKS', SCIENTIFIC: 'SCIENTIFIC', SVGS: 'SAVINGS', CAP: 'CAPITAL',
   GLBL: 'GLOBAL', HLTH: 'HEALTH', HLTHCARE: 'HEALTHCARE', ENGY: 'ENERGY', PETE: 'PETROLEUM', CHEM: 'CHEMICAL', MED: 'MEDICAL', TELECOMM: 'TELECOMMUNICATIONS',
-  RESH: 'RESEARCH', DIV: 'DIVIDEND', APT: 'APARTMENT', CMNTYS: 'COMMUNITIES', WKS: 'WORKS', RLTY: 'REALTY', SOFTWRE: 'SOFTWARE', MGT: 'MANAGEMENT', ENTERPRISES: 'ENTERPRISES',
+  RESH: 'RESEARCH', DIV: 'DIVIDEND', PANY: 'CO', NTNL: 'NATIONAL', INDTY: 'INDEMNITY', MKTS_: 'MARKETS', INDUSTR: 'INDUSTRIES', APT: 'APARTMENT', CMNTYS: 'COMMUNITIES', WKS: 'WORKS', RLTY: 'REALTY', SOFTWRE: 'SOFTWARE', MGT: 'MANAGEMENT', ENTERPRISES: 'ENTERPRISES',
   AUTOMOTIVE_: 'AUTOMOTIVE', CTRS: 'CENTERS', CTR: 'CENTER', BRDS: 'BOARDS', MKTS: 'MARKETS', MKT: 'MARKET', INTERACTV: 'INTERACTIVE', ELECTRS: 'ELECTRONICS',
   DIAGNOSTCS: 'DIAGNOSTICS', THERAPEUTCS: 'THERAPEUTICS', BIOSCIENCES: 'BIOSCIENCES', ACQSTN: 'ACQUISITION', SEMICONDUCTR: 'SEMICONDUCTOR', AIRLS: 'AIRLINES',
   TELECOM: 'TELECOMMUNICATIONS', LTD_: 'LTD', HOMES: 'HOMES', BCORP: 'BANCORP', BANCSHS: 'BANCSHARES', BANCSHARES: 'BANCSHARES', PTNRS: 'PARTNERS', PRTNRS: 'PARTNERS',
@@ -62,8 +62,14 @@ const TAIL = /\s(COM\s+)?(UN)?S[O0]L[A-Z1l]*C[A-Z1l]*\b.*$|\sD[I1L]SC[A-Z1l]*\b.
 
 const ocrFix = (s) => s.toUpperCase()
   .replace(TAIL, '')
+  .replace(/\b(USD|PAR)\s*\$?[\d.]+/g, ' ') // "USD0.001", "PAR $.01"
   .replace(/\$(?=[A-Z])/g, 'S').replace(/(?<=[A-Z])\$/g, 'S') // "INSTR$" -> INSTRS
   .replace(/^[!|]/, 'I').replace(/^SHARES\b/, 'ISHARES')
+  // share-class / series labels ("CL B", "CLASS CLASS A", "SER A", "SERIES C"); the class is read separately by classOf
+  .replace(/\bCL(ASS)?\.?\s*(CLASS\s*|SERIES\s*)?[A-C]\b/g, ' ').replace(/\bSER(IES)?\s+[A-C]\b/g, ' ')
+  .replace(/\b(MON STOCK|AVG|EQUITY CLASS EQUITY|NON VOTING|SHS)\b/g, ' ')
+  // trailing state of incorporation after the legal suffix: "PROGRESSIVE CORP OH", "LINCOLN NATL CORP IND"
+  .replace(/\b(CORP|INC|CO|LTD)\s+(OH|VA|IND|DEL|PA|MD|NY|LA|WIS|MINN|TEX|N J|NJ)\s*$/, '$1')
   .replace(/[^A-Z0-9&\s]/g, ' ');
 
 /** Fold characters OCR confuses into one class, so look-alikes compare equal. */
@@ -171,14 +177,15 @@ export class Resolver {
     }
     if (isBond(desc)) return null;
     const words = coreWords(desc);
-    if (words.join('').length < 3) return null;
+    if (words.join('').length < 2) return null;
     const cls = classOf(desc);
     // multi-line descriptions sometimes come out rotated ("COM INC AMAZON") -> try each rotation
     let best = null;
     for (let k = 0; k < Math.min(words.length, 6); k++) {
       const q = fold(core([...words.slice(k), ...words.slice(0, k)].join(' ')));
-      if (q.length < 3) continue;
+      if (q.length < 2) continue;
       const b = this.score(q, cls);
+      if (b && q.length < 4 && b.r.c !== q) continue; // very short names ("HP"): exact matches only
       if (b && k > 0) b.score -= 0.01;
       if (b && (!best || b.score > best.score)) best = b;
     }

@@ -269,16 +269,15 @@
     "fileName": "Donald-J-Trump-08.12.2026-278T.pdf",
     "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/2BF91F890F718ACB85258E5B002DE16B/$FILE/Donald-J-Trump-08.12.2026-278T.pdf",
     "pages": 34,
-    "rows": 678,
-    "ocrPages": 33,
-    "unknownType": 44,
-    "status": "needs_review",
-    "problems": [
-      "33 scanned page(s) read with OCR; amounts may be wrong",
-      "44 rows with unreadable buy/sell type"
-    ],
+    "rows": 1051,
+    "ocrPages": 0,
+    "unknownType": 0,
+    "status": "ok",
+    "problems": [],
     "parserVersion": 3,
-    "processedAt": "2026-11-26"
+    "processedAt": "2026-11-26",
+    "manual": true,
+    "note": "Scanned without a text layer; transcribed by hand from the page images on 2026-11-26."
   },
   {
     "id": "E590116FC9631E9885258E7A002DE209",

@@ -1,3 +1,20 @@
 {
-  "SNVXX": { "name": "Schwab Government Money Fund", "sector": "Money Market", "noPrice": true }
+  "SNVXX": {
+    "name": "Schwab Government Money Fund",
+    "sector": "Money Market",
+    "noPrice": true
+  },
+  "GOFXX": {
+    "name": "Federated Hermes Government Obligations Fund",
+    "sector": "Money Market",
+    "noPrice": true
+  },
+  "EA": {
+    "name": "Electronic Arts Inc.",
+    "sector": "Technology"
+  },
+  "EXPI": {
+    "name": "eXp World Holdings, Inc.",
+    "sector": "Real Estate"
+  }
 }
