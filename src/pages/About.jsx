@@ -34,12 +34,7 @@ export default function About() {
         major contracts and public statements. Each entry is summarized here and links to the original reporting. For every security it names, the site counts the account's
         disclosed trades in the 30 days before, on the day, and in the 30 days after, and compares the first two with the account's average 30-day volume in that
         security over the whole disclosure period (“vs. usual”). It also shows the security's price change over the next five trading days.
-        Market-wide events are compared with all trading and with the S&amp;P 500. The list is curated, not exhaustive.
-      </p>
-      <p>
-        Each week new events are found automatically: the Federal Register's list of presidential documents and the week's news are reviewed by an AI model (Claude),
-        which writes a short summary for anything that affected specific companies or the market. Its proposals are checked by code before publishing (dates, real tickers,
-        and source links that must come from the search results), and they are marked “Added automatically” until reviewed. Always check the linked sources.
+        Market-wide events are compared with all trading and with the S&amp;P 500. The list is curated by hand and is not exhaustive.
       </p>
       <h2>Caveats</h2>
       <ul>
