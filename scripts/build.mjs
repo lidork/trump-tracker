@@ -68,7 +68,9 @@ fs.mkdirSync(PRICE_DIR, { recursive: true });
 const firstDate = tx[0]?.date || '2025-01-01';
 const since = new Date(Date.parse(firstDate) - 14 * 86400000).toISOString().slice(0, 10);
 const prices = new Map();
-const priced = [...tickers.keys()].filter((t) => !extraInfo[t]?.noPrice);
+const eventList = loadJSON(path.join(DATA, 'events.json'), { events: [] }).events.sort((a, b) => a.date.localeCompare(b.date));
+// held tickers + tickers named in events (for price reactions) + SPY as the market benchmark
+const priced = [...new Set([...tickers.keys(), ...eventList.flatMap((e) => e.tickers), 'SPY'])].filter((t) => !extraInfo[t]?.noPrice);
 let done = 0;
 await pool(priced, 6, async (t) => {
   const p = noPrices
@@ -169,8 +171,59 @@ const summary = {
   holdings: holdings.sort((a, b) => b.buy + b.sell - a.buy - a.sell),
 };
 
+// ---------- 5b. events vs. trading ----------
+// For each curated event: the account's disclosed trades in the related securities in the 30 days
+// before, on the day, and in the 30 days after, compared with that security's normal 30-day volume
+// over the whole disclosure period; plus the price move after the event.
+const DAYMS = 86400000;
+const WINDOW = 30;
+const addD = (d, n) => new Date(Date.parse(d) + n * DAYMS).toISOString().slice(0, 10);
+const coverFrom = tx[0]?.date, coverTo = tx.at(-1)?.date;
+const periodWindows = Math.max(1, (Date.parse(coverTo) - Date.parse(coverFrom)) / DAYMS / WINDOW);
+const typed = (list) => list.filter((t) => t.type === 'purchase' || t.type === 'sale');
+function windowStats(list, date) {
+  const pick = (from, to) => {
+    const w = typed(list).filter((t) => t.date >= from && t.date <= to);
+    const buy = w.filter((t) => t.type === 'purchase'), sell = w.filter((t) => t.type === 'sale');
+    return { n: w.length, buy: Math.round(sum(buy, (t) => t.mid)), sell: Math.round(sum(sell, (t) => t.mid)), buyN: buy.length, sellN: sell.length };
+  };
+  return { before: pick(addD(date, -WINDOW), addD(date, -1)), onDay: pick(date, date), after: pick(addD(date, 1), addD(date, WINDOW)) };
+}
+function priceMove(series, date) {
+  if (!series?.length) return null;
+  const i0 = series.findLastIndex(([d]) => d < date); // last close before the event
+  if (i0 < 0) return null;
+  const p0 = series[i0][1];
+  const at = (k) => (series[i0 + k] ? +(series[i0 + k][1] / p0 - 1).toFixed(4) : null);
+  return { base: series[i0][0], d1: at(1), d5: at(5), d20: at(20) };
+}
+const byTickerTx = new Map();
+for (const t of tx) if (t.ticker) (byTickerTx.get(t.ticker) || byTickerTx.set(t.ticker, []).get(t.ticker)).push(t);
+const allVol = sum(typed(tx), (t) => t.mid);
+const events = eventList.map((e) => {
+  const related = e.tickers.map((sym) => {
+    const list = byTickerTx.get(sym) || [];
+    const w = windowStats(list, e.date);
+    const normal = sum(typed(list), (t) => t.mid) / periodWindows; // average 30-day volume
+    const near = typed(list)
+      .filter((t) => Math.abs(Date.parse(t.date) - Date.parse(e.date)) <= WINDOW * DAYMS)
+      .map((t) => [t.date, t.type === 'purchase' ? 'B' : 'S', t.low, t.high, Math.round((Date.parse(t.date) - Date.parse(e.date)) / DAYMS)])
+      .sort((a, b) => Math.abs(a[4]) - Math.abs(b[4]) || a[0].localeCompare(b[0]));
+    return {
+      t: sym, held: byTicker.has(sym), name: tickers.get(sym)?.name || resolver.info(sym)?.name?.replace(/ - .*$/, '') || sym,
+      ...w, normal: Math.round(normal), ratio: normal ? +((w.before.buy + w.before.sell + w.onDay.buy + w.onDay.sell) / normal).toFixed(2) : null,
+      move: priceMove(prices.get(sym), e.date), near: near.slice(0, 12), nearCount: near.length,
+    };
+  });
+  const market = e.market ? { ...windowStats(tx, e.date), normal: Math.round(allVol / periodWindows), move: priceMove(prices.get('SPY'), e.date) } : null;
+  const coverage = e.date > coverTo ? 'none' : addD(e.date, WINDOW) > coverTo ? 'partial' : 'full';
+  return { ...e, related, market, coverage };
+});
+console.log(`events: ${events.length}, with trades in related tickers within ±${WINDOW}d: ${events.filter((e) => e.related.some((r) => r.nearCount)).length}`);
+
 // ---------- 6. write ----------
 fs.rmSync(OUT, { recursive: true, force: true });
+saveJSON(path.join(OUT, 'events.json'), { window: WINDOW, coverFrom, coverTo, events }, false);
 saveJSON(path.join(OUT, 'summary.json'), summary, false);
 // every transaction, compact: [date, type, low, high, ticker, description index, filing index, asset index]
 const descs = [...new Set(tx.map((t) => t.description))];
@@ -190,6 +243,10 @@ for (const [sym, a] of byTicker) {
     t: sym, name: a.name, sector: a.sector,
     tx: list.map((t) => [t.date, t.type === 'purchase' ? 'B' : t.type === 'sale' ? 'S' : '?', t.low, t.high, t.description, t.px ?? null, t.ret != null ? Math.round(t.ret * t.mid) : null, filingIdx.get(t.filing)]),
     prices: s.filter(([d]) => d >= start),
+    events: events.filter((e) => e.tickers.includes(sym)).map((e) => {
+      const r = e.related.find((x) => x.t === sym);
+      return { id: e.id, date: e.date, title: e.title, category: e.category, summary: e.summary, sources: e.sources, coverage: e.coverage, before: r.before, onDay: r.onDay, after: r.after, ratio: r.ratio, move: r.move };
+    }),
   }, false);
 }
 console.log(`wrote ${OUT}: ${byTicker.size} stock files; portfolio est. P&L ${Math.round(portfolio.pnl).toLocaleString()} (best ${Math.round(portfolio.best).toLocaleString()}, worst ${Math.round(portfolio.worst).toLocaleString()})`);

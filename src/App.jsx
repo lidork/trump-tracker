@@ -8,6 +8,7 @@ import Sector from './pages/Sector.jsx';
 import Transactions from './pages/Transactions.jsx';
 import Filings from './pages/Filings.jsx';
 import About from './pages/About.jsx';
+import Timeline from './pages/Timeline.jsx';
 
 function Search({ holdings }) {
   const [q, setQ] = useState('');
@@ -92,6 +93,7 @@ export default function App() {
           </Link>
           <nav className="nav">
             <NavLink to="/" end>Dashboard</NavLink>
+            <NavLink to="/timeline">Timeline</NavLink>
             <NavLink to="/transactions">Transactions</NavLink>
             <NavLink to="/filings">Filings</NavLink>
             <NavLink to="/about">Method</NavLink>
@@ -105,6 +107,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/stock/:ticker" element={<Stock />} />
           <Route path="/sector/:sector" element={<Sector />} />
+          <Route path="/timeline" element={<Timeline />} />
           <Route path="/transactions" element={<Transactions />} />
           <Route path="/filings" element={<Filings />} />
           <Route path="/about" element={<About />} />

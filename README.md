@@ -36,6 +36,16 @@ To fix a filing by hand, edit its `data/filings/<id>.json` and set `"manual": tr
 `data/ticker-overrides.json`; names/sectors for things that aren't exchange-listed go in
 `data/ticker-info.json`. `node scripts/check-matching.mjs unres 50` shows the biggest misses.
 
+## Timeline of presidential actions
+
+`data/events.json` is a curated list of tariffs, executive orders, government stakes, company
+deals, contract awards and statements, each with a short summary, related tickers and source
+links. The build (`scripts/build.mjs`) compares every event with the disclosed trades: activity in
+the related tickers 30 days before / same day / 30 days after, versus the account's usual 30-day
+volume, plus the price move afterwards. Results feed the Timeline tab and each stock page.
+New events are added by hand: append an entry (id, date, category, title, summary, tickers,
+sources; `market: true` for market-wide events) and push.
+
 ## Local development
 
 ```sh

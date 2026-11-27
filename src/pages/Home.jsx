@@ -99,6 +99,7 @@ export default function Home() {
           <span className="pill"><span className="dot" />Latest filing {date(latest?.filed)}</span>
           <span className="pill">Trades {date(t.from)} – {date(t.to)}</span>
           <span className="pill">{filings.length} reports</span>
+          <Link className="pill" to="/timeline" style={{ color: 'var(--accent)' }}>Timeline: presidential actions vs. trades →</Link>
         </div>
       </section>
 

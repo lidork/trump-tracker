@@ -14,31 +14,46 @@ function Tip({ active, payload }) {
       {d.sell > 0 && <div className="row muted"><span>range</span><span>{money(d.sellLow)} – {money(d.sellHigh)}</span></div>}
       <div className="row"><span>Net</span><b className={d.net >= 0 ? 'buy' : 'sell'}>{money(d.net, { sign: true })}</b></div>
       <div className="row muted"><span>Trades</span><span>{d.n}</span></div>
+      {d.events?.map((m) => (
+        <div key={m.label + m.title} style={{ marginTop: 6, maxWidth: 240 }}><span className="evt-dot">{m.label}</span> {m.title}</div>
+      ))}
     </div>
   );
 }
 
 /** Daily or weekly buy/sell volume. rows: [{date, buy, sell, buyLow, ...}] */
-export default function DailyChart({ rows, height = 280 }) {
+const weekOf = (iso) => {
+  const d = new Date(iso + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+};
+
+/** markers: optional [{date, label, title}] drawn as vertical lines (e.g. presidential actions). */
+export default function DailyChart({ rows, height = 280, markers = [], initialGran = 'week' }) {
   const [mode, setMode] = useState('split');
-  const [gran, setGran] = useState('week');
+  const [gran, setGran] = useState(initialGran);
+  const bucket = (iso) => (gran === 'week' ? weekOf(iso) : iso);
   const data = useMemo(() => {
     const groups = new Map();
+    const blank = (key) => ({ date: key, buy: 0, sell: 0, buyLow: 0, buyHigh: 0, sellLow: 0, sellHigh: 0, n: 0, events: [] });
     for (const r of rows) {
-      let key = r.date;
-      if (gran === 'week') {
-        const d = new Date(r.date + 'T00:00:00Z');
-        d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
-        key = d.toISOString().slice(0, 10);
-      }
-      const g = groups.get(key) || { date: key, buy: 0, sell: 0, buyLow: 0, buyHigh: 0, sellLow: 0, sellHigh: 0, n: 0 };
+      const key = bucket(r.date);
+      const g = groups.get(key) || blank(key);
       for (const k of ['buy', 'sell', 'buyLow', 'buyHigh', 'sellLow', 'sellHigh', 'n']) g[k] += r[k] || 0;
       groups.set(key, g);
+    }
+    const first = rows[0]?.date, last = rows.at(-1)?.date;
+    for (const m of markers) {
+      if (!first || m.date < first || m.date > last) continue;
+      const key = bucket(m.date);
+      if (!groups.has(key)) groups.set(key, blank(key));
+      groups.get(key).events.push(m);
     }
     return [...groups.values()].sort((a, b) => a.date.localeCompare(b.date)).map((g) => ({
       ...g, sellNeg: -g.sell, net: g.buy - g.sell, label: gran === 'week' ? `Week of ${date(g.date)}` : date(g.date),
     }));
-  }, [rows, gran]);
+  }, [rows, gran, markers]);
+  const markerKeys = useMemo(() => data.filter((d) => d.events.length), [data]);
   const ticks = useMemo(() => {
     const seen = new Set();
     return data.filter((d) => { const m = d.date.slice(0, 7); if (seen.has(m)) return false; seen.add(m); return true; }).map((d) => d.date);
@@ -62,6 +77,9 @@ export default function DailyChart({ rows, height = 280 }) {
           <YAxis tickFormatter={(v) => money(v, { digits: 0 })} tick={{ fill: 'var(--muted)', fontSize: 11 }} axisLine={false} tickLine={false} width={58} />
           <Tooltip content={<Tip />} cursor={{ fill: 'var(--surface-2)' }} />
           <ReferenceLine y={0} stroke="var(--faint)" />
+          {markerKeys.map((d) => (
+            <ReferenceLine key={'m' + d.date} x={d.date} stroke="var(--accent)" strokeDasharray="3 3" strokeOpacity={0.6} />
+          ))}
           {mode === 'split' ? (
             <>
               <Bar dataKey="buy" stackId="a" fill="var(--buy)" isAnimationActive={false} />

@@ -28,6 +28,14 @@ export default function About() {
         (a loss avoided). These are summed at the midpoint value, and again at the most and least favourable ends of each range for the best and worst case.
         It is not the account's actual return: share counts, fees, dividends and positions held before the first report are unknown.
       </p>
+      <h2>The timeline</h2>
+      <p>
+        The timeline lists presidential actions that affected specific companies or the whole market: tariffs, executive orders, government equity stakes, deals with companies,
+        major contracts and public statements. Each entry is summarized here and links to the original reporting. For every security it names, the site counts the account's
+        disclosed trades in the 30 days before, on the day, and in the 30 days after, and compares the first two with the account's average 30-day volume in that
+        security over the whole disclosure period (“vs. usual”). It also shows the security's price change over the next five trading days.
+        Market-wide events are compared with all trading and with the S&amp;P 500. The list is curated, not exhaustive.
+      </p>
       <h2>Caveats</h2>
       <ul>
         <li>Accounts are managed by third parties; trades are not necessarily directed by the President.</li>

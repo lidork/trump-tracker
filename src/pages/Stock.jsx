@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CartesianGrid, ComposedChart, Line, ResponsiveContainer, Scatter, Tooltip, XAxis, YAxis } from 'recharts';
+import { CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Scatter, Tooltip, XAxis, YAxis } from 'recharts';
+import { EventSources } from './Timeline.jsx';
 import { useJSON, useSummary } from '../lib/data.js';
 import { date, money, monthLabel, pct, range, typeLabel } from '../lib/format.js';
 
@@ -13,6 +14,9 @@ function Tip({ active, payload }) {
       {d.close != null && <div className="row"><span>Close</span><b>${d.close.toFixed(2)}</b></div>}
       {d.trades?.map((t, i) => (
         <div key={i} className="row"><span className={t[1] === 'B' ? 'buy' : 'sell'}>{typeLabel[t[1]]}</span><span>{range(t[2], t[3])}</span></div>
+      ))}
+      {d.events?.map((e) => (
+        <div key={e.id} style={{ marginTop: 6, maxWidth: 240 }}><span className="evt-dot">{e.n}</span> {e.title}</div>
       ))}
     </div>
   );
@@ -33,8 +37,15 @@ export default function Stock() {
       if (t[1] === 'B') p.buyAt = px; else if (t[1] === 'S') p.sellAt = px;
       byDate.set(t[0], p);
     }
-    return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+    const pts = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+    // attach each presidential action to the first trading day on or after it
+    (data.events || []).forEach((e, i) => {
+      const p = pts.find((x) => x.date >= e.date);
+      if (p && pts[0].date <= e.date) p.events = [...(p.events || []), { ...e, n: i + 1 }];
+    });
+    return pts;
   }, [data]);
+  const evMarks = chart.filter((p) => p.events);
   if (error) return <div className="loading">No disclosed trades found for {ticker}. <Link className="link" to="/">Back</Link></div>;
   if (!data) return <div className="loading">Loading {ticker}…</div>;
   const last = data.prices.at(-1);
@@ -68,18 +79,45 @@ export default function Stock() {
 
       {data.prices.length > 0 && (
         <section className="card section">
-          <div className="card-head"><div><h2>Price and trades</h2><div className="sub">Daily close · <span className="buy">▲ purchase</span> · <span className="sell">▼ sale</span></div></div></div>
+          <div className="card-head"><div><h2>Price and trades</h2><div className="sub">Daily close · <span className="buy">▲ purchase</span> · <span className="sell">▼ sale</span>{evMarks.length > 0 && <> · <span style={{ color: 'var(--accent)' }}>┆ presidential action</span></>}</div></div></div>
           <ResponsiveContainer width="100%" height={320}>
             <ComposedChart data={chart} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
               <CartesianGrid vertical={false} stroke="var(--border)" />
               <XAxis dataKey="date" tickFormatter={monthLabel} tick={{ fill: 'var(--muted)', fontSize: 11 }} tickLine={false} axisLine={{ stroke: 'var(--border)' }} minTickGap={40} />
               <YAxis domain={['auto', 'auto']} tickFormatter={(v) => `$${v}`} tick={{ fill: 'var(--muted)', fontSize: 11 }} axisLine={false} tickLine={false} width={56} />
               <Tooltip content={<Tip />} />
+              {evMarks.map((p) => (
+                <ReferenceLine key={p.date} x={p.date} stroke="var(--accent)" strokeDasharray="3 3" strokeOpacity={0.8}
+                  label={{ value: p.events.map((e) => e.n).join(','), position: 'insideTopLeft', fill: 'var(--accent)', fontSize: 11, fontWeight: 700 }} />
+              ))}
               <Line dataKey="close" stroke="var(--text)" strokeWidth={1.5} dot={false} connectNulls isAnimationActive={false} />
               <Scatter dataKey="buyAt" fill="var(--buy)" shape="triangle" isAnimationActive={false} />
               <Scatter dataKey="sellAt" fill="var(--sell)" shape={(p) => (p.payload?.sellAt == null ? <g /> : <path d={`M${p.cx - 6},${p.cy - 5}L${p.cx + 6},${p.cy - 5}L${p.cx},${p.cy + 6}Z`} fill="var(--sell)" />)} isAnimationActive={false} />
             </ComposedChart>
           </ResponsiveContainer>
+        </section>
+      )}
+
+      {data.events?.length > 0 && (
+        <section className="card section">
+          <div className="card-head"><div><h2>Presidential actions affecting {data.t}</h2><div className="sub">With this account's trades in {data.t} around each one · <Link className="link" to="/timeline">full timeline</Link></div></div></div>
+          <div className="evt-mini-list">
+            {data.events.map((e, i) => (
+              <div key={e.id} className="evt-mini">
+                <div className="evt-meta"><span className="evt-dot sm">{i + 1}</span><b>{date(e.date)}</b><span className="evt-cat">{e.category}</span></div>
+                <h3><Link to={`/timeline#${e.id}`}>{e.title}</Link></h3>
+                <p>{e.summary}</p>
+                <div className="evt-stats">
+                  {[['30 days before', e.before], ['Same day', e.onDay], ['30 days after', e.after]].map(([label, w]) => (
+                    <div key={label}><span className="muted">{label}</span><b>{w.n ? [w.buyN && `${w.buyN} buy${w.buyN > 1 ? 's' : ''} ${money(w.buy)}`, w.sellN && `${w.sellN} sale${w.sellN > 1 ? 's' : ''} ${money(w.sell)}`].filter(Boolean).join(' · ') : 'no trades'}</b></div>
+                  ))}
+                  <div><span className="muted">Price, next 5 days</span><b className={e.move?.d5 == null ? '' : e.move.d5 >= 0 ? 'buy' : 'sell'}>{e.move?.d5 == null ? '—' : pct(e.move.d5)}</b></div>
+                </div>
+                {e.coverage !== 'full' && <div className="evt-quiet">Trades after the latest disclosure haven't been reported yet.</div>}
+                <EventSources sources={e.sources} />
+              </div>
+            ))}
+          </div>
         </section>
       )}
 

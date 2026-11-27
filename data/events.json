@@ -1,0 +1,491 @@
+{
+  "_comment": "Curated presidential actions and announcements that touch specific companies or sectors. Summaries are written for this site; each event links to original reporting. 'tickers' = securities directly named in or affected by the action; empty tickers + market:true = market-wide event. Add new events here; the build compares them with the disclosed trades automatically.",
+  "events": [
+    {
+      "id": "bitcoin-reserve",
+      "date": "2025-03-06",
+      "category": "Executive order",
+      "title": "Executive order creates a Strategic Bitcoin Reserve",
+      "summary": "Trump signed Executive Order 14233 establishing a Strategic Bitcoin Reserve and a separate digital-asset stockpile, both funded with crypto the government already held from forfeitures. The order bars selling the reserve's bitcoin and asks Treasury and Commerce to find budget-neutral ways to acquire more.",
+      "tickers": ["COIN", "MSTR", "HOOD"],
+      "sources": [
+        { "publisher": "The White House", "title": "Fact sheet: Strategic Bitcoin Reserve and U.S. Digital Asset Stockpile", "url": "https://www.whitehouse.gov/fact-sheets/2025/03/fact-sheet-president-donald-j-trump-establishes-the-strategic-bitcoin-reserve-and-u-s-digital-asset-stockpile/" },
+        { "publisher": "Federal Register", "title": "Executive Order 14233", "url": "https://www.federalregister.gov/documents/2025/03/11/2025-03992/establishment-of-the-strategic-bitcoin-reserve-and-united-states-digital-asset-stockpile" }
+      ]
+    },
+    {
+      "id": "auto-tariffs",
+      "date": "2025-03-26",
+      "category": "Tariffs & trade",
+      "title": "25% tariff on imported cars and light trucks",
+      "summary": "Trump announced a 25% Section 232 tariff on imported vehicles and some parts, with USMCA-compliant parts taxed only on non-U.S. content. General Motors fell sharply in after-hours trading and the following day; Ford and Stellantis also declined.",
+      "tickers": ["GM", "F", "STLA", "TSLA"],
+      "sources": [
+        { "publisher": "ABC7 / AP", "title": "Trump announces 25% tariffs on imported cars", "url": "https://abc7.com/post/donald-trump-news-today-president-will-announce-auto-tariffs-white-house-conference-wednesday/16086168/" },
+        { "publisher": "Boston Globe", "title": "Auto tariffs coverage", "url": "https://www.bostonglobe.com/2025/03/26/nation/autos-tariffs-trump-tax-imports/" }
+      ]
+    },
+    {
+      "id": "liberation-day",
+      "date": "2025-04-02",
+      "category": "Tariffs & trade",
+      "market": true,
+      "title": "“Liberation Day” reciprocal tariffs",
+      "summary": "After the close on April 2, Trump announced a 10% baseline tariff on nearly all imports plus higher “reciprocal” rates on many countries. The next session brought one of the steepest one-day drops since 2020, led by large tech stocks.",
+      "tickers": [],
+      "sources": [
+        { "publisher": "Fortune", "title": "Liberation Day tariffs worse than expected", "url": "https://fortune.com/2025/04/03/trump-liberation-day-tariffs-worse-than-expected-markets" },
+        { "publisher": "ABC7 / AP", "title": "US stocks suffer major losses after Trump's new tariffs", "url": "https://abc7.com/post/world-leaders-blast-trump-tariffs-markets-slump/16121694/" }
+      ]
+    },
+    {
+      "id": "tariff-pause",
+      "date": "2025-04-09",
+      "category": "Statement",
+      "market": true,
+      "title": "“Great time to buy” post, then a 90-day tariff pause",
+      "summary": "At 9:37 a.m. Trump posted “THIS IS A GREAT TIME TO BUY!!! DJT” on Truth Social; a few hours later he paused most reciprocal tariffs for 90 days while raising rates on China. Stocks staged one of their biggest one-day rallies, and the timing of the post drew questions from lawmakers and ethics experts.",
+      "tickers": ["DJT"],
+      "sources": [
+        { "publisher": "PBS NewsHour", "title": "Trump told investors to buy hours before his tariff pause", "url": "https://www.pbs.org/newshour/politics/trump-told-investors-to-buy-on-social-media-hours-before-his-tariff-pause-rose-stocks-raising-questions-about-manipulation" },
+        { "publisher": "ABC News / AP", "title": "Trump's 'buy' tip before tariffs pause made money for investors", "url": "https://abcnews.go.com/Technology/wireStory/trumps-buy-tip-social-media-tariffs-pause-made-120661711" }
+      ]
+    },
+    {
+      "id": "drug-pricing-mfn",
+      "date": "2025-05-12",
+      "category": "Executive order",
+      "title": "“Most favored nation” drug-pricing order",
+      "summary": "Trump ordered HHS to push drugmakers toward the lowest prices paid in other developed countries, with rulemaking as a fallback and a direct-to-consumer purchase channel. Pharma shares fell early, then recovered as the order looked milder than feared.",
+      "tickers": ["PFE", "MRK", "LLY", "ABBV", "JNJ", "BMY", "AMGN", "GILD", "NVO", "AZN"],
+      "sources": [
+        { "publisher": "Axios", "title": "Trump drug price order puts new pressure on pharma", "url": "https://www.axios.com/2025/05/12/trump-drug-price-international-order" },
+        { "publisher": "The White House", "title": "Fact sheet: lowering drug prices", "url": "https://www.whitehouse.gov/fact-sheets/2025/05/fact-sheet-president-donald-j-trump-announces-actions-to-put-american-patients-first-by-lowering-drug-prices-and-stopping-foreign-free-riding-on-american-pharmaceutical-innovation" }
+      ]
+    },
+    {
+      "id": "geneva-truce",
+      "date": "2025-05-12",
+      "category": "Tariffs & trade",
+      "market": true,
+      "title": "U.S.–China Geneva truce cuts tariffs for 90 days",
+      "summary": "The U.S. agreed to lower tariffs on Chinese goods to 30% from as high as 145%, and China cut its rate on U.S. goods to 10%. The Dow rose more than 1,100 points, with China-exposed names such as Apple and Tesla among the leaders.",
+      "tickers": ["AAPL", "TSLA"],
+      "sources": [
+        { "publisher": "PBS NewsHour / AP", "title": "U.S. and China reach temporary deal to reduce tariffs", "url": "https://www.pbs.org/newshour/politics/u-s-and-china-reach-temporary-deal-to-reduce-sky-high-tariffs-for-90-days-plan-more-talks" },
+        { "publisher": "Global News", "title": "US-China trade war pause: stock markets rally", "url": "https://globalnews.ca/news/11175292/us-china-trade-war-pause-stock-markets-rally" }
+      ]
+    },
+    {
+      "id": "mp-materials",
+      "date": "2025-07-10",
+      "category": "Government stake",
+      "title": "Pentagon becomes MP Materials' largest shareholder",
+      "summary": "The Defense Department agreed a $400 million preferred-equity investment in rare-earth miner MP Materials, plus warrants and a 10-year price floor for its magnet material, making it the top shareholder (about 15%). The stock jumped as much as 60% on the news.",
+      "tickers": ["MP"],
+      "sources": [
+        { "publisher": "The Register", "title": "Pentagon snaps up ownership stake in America's only rare earths mine", "url": "https://www.theregister.com/2025/07/11/pentagon_ownership_us_rare_earth_mine/" },
+        { "publisher": "Yahoo Finance", "title": "Pentagon taking a big stake in a rare earth mining company", "url": "https://finance.yahoo.com/news/pentagon-taking-big-stake-rare-221823226.html" }
+      ]
+    },
+    {
+      "id": "genius-act",
+      "date": "2025-07-18",
+      "category": "Legislation",
+      "title": "GENIUS Act stablecoin law signed",
+      "summary": "Trump signed the first major federal crypto law, setting reserve and audit rules for dollar-backed stablecoins. Coinbase's CEO was among the industry executives at the White House signing.",
+      "tickers": ["COIN", "HOOD", "MSTR"],
+      "sources": [
+        { "publisher": "The Block", "title": "Trump signs stablecoin GENIUS Act", "url": "https://www.theblock.co/post/363425/trump-signs-stablecoin-genius-act-cementing-first-major-crypto-framework-in-us-law" },
+        { "publisher": "The White House", "title": "Fact sheet: GENIUS Act signed into law", "url": "https://www.whitehouse.gov/fact-sheets/2025/07/fact-sheet-president-donald-j-trump-signs-genius-act-into-law/" }
+      ]
+    },
+    {
+      "id": "apple-investment",
+      "date": "2025-08-06",
+      "category": "Corporate deal",
+      "title": "Apple pledges $100B more in U.S.; chip tariff spares it",
+      "summary": "At the White House, Tim Cook raised Apple's U.S. investment pledge to $600 billion while Trump announced a roughly 100% tariff on imported chips that exempts companies building in the U.S., including Apple.",
+      "tickers": ["AAPL"],
+      "sources": [
+        { "publisher": "TIME", "title": "Apple's $100 billion pledge", "url": "https://time.com/7307926/apple-100-billion-trump/" },
+        { "publisher": "9to5Mac", "title": "Apple's $100B U.S. commitment got it a 100% chip tariff exemption", "url": "https://9to5mac.com/2025/08/06/apples-100b-us-commitment-got-it-a-100-chip-tariff-exemption/" }
+      ]
+    },
+    {
+      "id": "intel-ceo",
+      "date": "2025-08-07",
+      "category": "Statement",
+      "title": "Trump calls on Intel's CEO to resign",
+      "summary": "Trump publicly demanded that Intel CEO Lip-Bu Tan step down. The dispute ended about two weeks later with the government taking an equity stake in the company.",
+      "tickers": ["INTC"],
+      "sources": [
+        { "publisher": "PBS NewsHour / AP", "title": "Trump says Intel has agreed to give the U.S. a stake", "url": "https://www.pbs.org/newshour/politics/trump-says-intel-has-agreed-to-give-u-s-a-stake-in-its-company-heres-what-to-know" }
+      ]
+    },
+    {
+      "id": "nvidia-amd-15pct",
+      "date": "2025-08-11",
+      "category": "Corporate deal",
+      "title": "Nvidia and AMD to pay the U.S. 15% of China chip sales",
+      "summary": "In exchange for export licenses, Nvidia agreed to hand the government 15% of revenue from H20 sales to China, and AMD the same share of MI308 sales. Trump said he had first asked for 20%; security experts and former officials criticized the arrangement.",
+      "tickers": ["NVDA", "AMD"],
+      "sources": [
+        { "publisher": "PBS NewsHour / AP", "title": "U.S. will get a 15% cut of Nvidia and AMD chip sales to China", "url": "https://pbs.org/newshour/politics/under-new-unusual-agreement-u-s-will-get-a-15-cut-of-nvidia-and-amd-chip-sales-to-china" },
+        { "publisher": "Al Jazeera", "title": "Nvidia, AMD to pay 15% of China chip sales to US government", "url": "https://www.aljazeera.com/economy/2025/8/11/nvidia-amd-to-pay-15-of-china-chip-sales-to-us-government-reports-say" }
+      ]
+    },
+    {
+      "id": "intel-stake",
+      "date": "2025-08-22",
+      "category": "Government stake",
+      "title": "U.S. takes a nearly 10% stake in Intel",
+      "summary": "About $8.9 billion of CHIPS Act grants were converted into 433 million Intel shares (9.9%), a passive stake with no board seat. Intel warned the arrangement could cause adverse reactions from international customers and partners.",
+      "tickers": ["INTC"],
+      "sources": [
+        { "publisher": "PBS NewsHour / AP", "title": "Intel agrees to give the U.S. a stake: what to know", "url": "https://www.pbs.org/newshour/politics/trump-says-intel-has-agreed-to-give-u-s-a-stake-in-its-company-heres-what-to-know" },
+        { "publisher": "Fortune", "title": "Trump, Intel and the 10% stake", "url": "https://fortune.com/2025/08/23/trump-intel-1-9-billion-gain-discount-10-percent-stake/" }
+      ]
+    },
+    {
+      "id": "pharma-tariff",
+      "date": "2025-09-25",
+      "category": "Tariffs & trade",
+      "title": "100% tariff announced on branded and patented drugs",
+      "summary": "Trump said imports of brand-name drugs would face a 100% tariff from October 1 unless the maker was building a U.S. plant; generics were excluded. Companies with U.S. construction underway, and some trade-deal partners, were effectively shielded.",
+      "tickers": ["PFE", "MRK", "LLY", "ABBV", "JNJ", "BMY", "AMGN", "GILD", "NVO", "AZN"],
+      "sources": [
+        { "publisher": "Fortune", "title": "Trump's 100% pharmaceutical tariffs", "url": "https://fortune.com/2025/09/26/trump-100-percent-tariffs-pharmaceuticals/" },
+        { "publisher": "Al Jazeera", "title": "Trump's latest 100% tariff on pharmaceuticals: what we know", "url": "https://www.aljazeera.com/amp/news/2025/9/26/trumps-latest-100-percent-tariff-on-pharmaceuticals-what-we-know" }
+      ]
+    },
+    {
+      "id": "pfizer-trumprx",
+      "date": "2025-09-30",
+      "category": "Corporate deal",
+      "title": "Pfizer pricing deal and the TrumpRx site",
+      "summary": "Pfizer agreed to most-favored-nation pricing for Medicaid and to sell some drugs through a new government site, TrumpRx, reportedly in return for a three-year reprieve from pharmaceutical tariffs. Detailed terms were kept confidential.",
+      "tickers": ["PFE"],
+      "sources": [
+        { "publisher": "STAT", "title": "Trump, Pfizer reach drug price deal", "url": "https://www.statnews.com/2025/09/30/trump-pfizer-reach-drug-price-deal/" },
+        { "publisher": "Axios", "title": "Trump-Pfizer drug price deal", "url": "https://www.axios.com/2025/09/30/trump-pfizer-drug-price-deal" }
+      ]
+    },
+    {
+      "id": "lithium-americas",
+      "date": "2025-10-01",
+      "category": "Government stake",
+      "title": "Energy Department takes stakes in Lithium Americas",
+      "summary": "Restructuring a $2.3 billion federal loan, the Energy Department took a 5% stake in Lithium Americas and 5% of its Thacker Pass lithium project, a joint venture with General Motors.",
+      "tickers": ["LAC", "GM"],
+      "sources": [
+        { "publisher": "PBS NewsHour / AP", "title": "U.S. government taking stake in company operating massive lithium mine", "url": "https://www.pbs.org/newshour/nation/u-s-government-taking-stake-in-company-operating-massive-lithium-mine-in-nevada" },
+        { "publisher": "Fortune", "title": "Washington snaps up stake in Lithium Americas", "url": "https://fortune.com/2025/10/01/president-trump-administration-investment-electric-vehicles-united-states-lithium-energy-stake-company-deaprrtment-of-energy-general-motors-chris-wright-battery-washington-snaps-up-stake-in-lithium-am/" }
+      ]
+    },
+    {
+      "id": "trilogy-metals",
+      "date": "2025-10-06",
+      "category": "Government stake",
+      "title": "U.S. takes a 10% stake in Trilogy Metals",
+      "summary": "The government agreed to pay $35.6 million for 10% of Alaska-focused miner Trilogy Metals, with warrants for more, alongside an order clearing a road to the Ambler mining district. The shares quintupled within days before giving back most of the gain.",
+      "tickers": ["TMQ"],
+      "sources": [
+        { "publisher": "CTV News", "title": "U.S. government to take 10% stake in Trilogy Metals", "url": "https://www.ctvnews.ca/business/article/us-government-to-take-10-stake-in-canadian-mining-company-trilogy-metals/" },
+        { "publisher": "Fortune", "title": "Trump backlash adds new risks to the stocks the government owns", "url": "https://fortune.com/2026/08/29/trump-backlash-risks-government-stocks-intel-mp-materials-trilogy-metals/" }
+      ]
+    },
+    {
+      "id": "china-100pct",
+      "date": "2025-10-10",
+      "category": "Tariffs & trade",
+      "market": true,
+      "title": "Threat of an extra 100% tariff on China",
+      "summary": "Responding to new Chinese limits on rare-earth exports, Trump said he would add a 100% tariff on Chinese goods and restrict software exports from November 1. The S&P 500 fell 2.7%, its worst day since April.",
+      "tickers": ["NVDA", "AAPL", "MP"],
+      "sources": [
+        { "publisher": "Fortune", "title": "Trump's new China tariff sparks wide sell-off", "url": "https://fortune.com/2025/10/10/trump-2-percent-sp-500-china-tariffs-rare-earths-metals/" },
+        { "publisher": "Axios", "title": "Trump threatens 100% tariff over rare earth restrictions", "url": "https://www.axios.com/2025/10/10/trump-china-rare-earths-trade-war" }
+      ]
+    },
+    {
+      "id": "busan-truce",
+      "date": "2025-10-30",
+      "category": "Tariffs & trade",
+      "market": true,
+      "title": "Trump–Xi meeting in Busan: a one-year truce",
+      "summary": "Trump cut fentanyl-related tariffs on China after Xi agreed to pause the new rare-earth controls for a year and resume purchases of U.S. soybeans. Analysts called it a fragile truce; most details came from Trump's own account.",
+      "tickers": ["ADM", "BG", "NVDA"],
+      "sources": [
+        { "publisher": "Al Jazeera", "title": "Trump-Xi meeting in Busan: key takeaways", "url": "https://www.aljazeera.com/news/2025/10/30/trump-xi-meeting-in-busan-key-takeaways-from-the-summit" },
+        { "publisher": "Axios", "title": "Trump cuts China tariffs after promises from Xi", "url": "https://www.axios.com/2025/10/30/trump-xi-meeting-trade-agreements" }
+      ]
+    },
+    {
+      "id": "glp1-deal",
+      "date": "2025-11-06",
+      "category": "Corporate deal",
+      "title": "Lilly and Novo cut weight-loss drug prices in White House deal",
+      "summary": "Eli Lilly and Novo Nordisk agreed to lower GLP-1 prices for Medicare, Medicaid and cash buyers via TrumpRx, with Medicare co-pays capped at $50. Lilly said it received a three-year tariff exemption; Novo pledged another $10 billion of U.S. investment.",
+      "tickers": ["LLY", "NVO"],
+      "sources": [
+        { "publisher": "Al Jazeera", "title": "Weight-loss drug makers announce pricing agreement with Trump", "url": "https://www.aljazeera.com/economy/2025/11/6/weight-loss-drug-makers-announce-pricing-agreement-with-trump" },
+        { "publisher": "AJMC", "title": "Trump announces deals with Eli Lilly, Novo Nordisk", "url": "https://www.ajmc.com/view/trump-announces-deals-with-eli-lilly-novo-nordisk-for-lower-weight-loss-drug-prices" }
+      ]
+    },
+    {
+      "id": "netflix-wbd",
+      "date": "2025-12-07",
+      "category": "Statement",
+      "title": "Trump says Netflix–Warner Bros. deal “could be a problem”",
+      "summary": "Two days after Netflix agreed to buy Warner Bros. Discovery, Trump said the combination's streaming market share could raise antitrust concerns and that he would be involved in the decision. Prediction-market odds of the deal closing fell sharply.",
+      "tickers": ["NFLX", "WBD"],
+      "sources": [
+        { "publisher": "Fortune", "title": "Trump says Netflix-Warner Bros. merger could be a problem", "url": "https://fortune.com/2025/12/07/trump-netflix-warner-bros-merger-problem-streaming-antitrust/" },
+        { "publisher": "Bloomberg Law", "title": "Trump warns Netflix-Warner deal may pose antitrust problem", "url": "https://news.bloomberglaw.com/tech-and-telecom-law/trump-says-netflix-warner-bros-deal-will-need-review" }
+      ]
+    },
+    {
+      "id": "h200-china",
+      "date": "2025-12-08",
+      "category": "Corporate deal",
+      "title": "Nvidia allowed to sell H200 chips to China for a 25% cut",
+      "summary": "Trump said Nvidia could ship H200 AI chips to approved Chinese customers, with 25% of the revenue going to the U.S.; the fee was formalised as a tariff in January. Newer Blackwell chips stayed off limits.",
+      "tickers": ["NVDA", "AMD"],
+      "sources": [
+        { "publisher": "The Register", "title": "Trump says Nvidia can sell H200s to China if Washington gets 25%", "url": "https://www.theregister.com/2025/12/09/trump_gpu_export_ban_reversal" },
+        { "publisher": "Axios", "title": "Trump imposes 25% tariff on some semiconductors, including Nvidia chips", "url": "https://www.axios.com/2026/01/14/trump-tariff-nvidia-chips-china" }
+      ]
+    },
+    {
+      "id": "venezuela-maduro",
+      "date": "2026-01-03",
+      "category": "Geopolitics",
+      "title": "U.S. captures Maduro; Trump wants U.S. oil firms in Venezuela",
+      "summary": "After the U.S. operation that removed Nicolás Maduro, Trump said American oil companies should rebuild Venezuela's oil industry. Chevron, the only U.S. major still operating there, rose about 5–6% on the next trading day, with Exxon and ConocoPhillips also higher.",
+      "tickers": ["CVX", "XOM", "COP"],
+      "sources": [
+        { "publisher": "Semafor", "title": "Chevron, Exxon shares surge after Maduro capture", "url": "https://www.semafor.com/article/01/05/2026/chevron-exxon-shares-surge-after-maduro-capture" },
+        { "publisher": "NPR", "title": "Trump wants U.S. oil companies in Venezuela", "url": "https://www.npr.org/2026/01/04/nx-s1-5665795/trump-us-oil-companies-venezuela" }
+      ]
+    },
+    {
+      "id": "home-investor-ban",
+      "date": "2026-01-07",
+      "category": "Statement",
+      "title": "Move to ban large investors from buying single-family homes",
+      "summary": "Trump said he was “immediately taking steps” to stop large institutional investors buying more single-family homes and would ask Congress to make it permanent. Invitation Homes closed 6% lower; American Homes 4 Rent and Blackstone also fell.",
+      "tickers": ["INVH", "AMH", "BX"],
+      "sources": [
+        { "publisher": "Axios", "title": "Trump proposes ban on large institutional investors buying homes", "url": "https://www.axios.com/2026/01/07/trump-institutional-investor-home-ban" },
+        { "publisher": "CBS News", "title": "Trump to ban institutional investors from single-family homes", "url": "https://www.cbsnews.com/news/trump-ban-institutional-investors-single-family-homes" }
+      ]
+    },
+    {
+      "id": "defense-buybacks",
+      "date": "2026-01-07",
+      "category": "Executive order",
+      "title": "Order limits buybacks and dividends at defense contractors",
+      "summary": "An executive order told the Pentagon to identify underperforming contractors that pay out cash through buybacks and to restrict those payouts until delivery improves. Lockheed, Northrop and General Dynamics fell 4–5% on the day, then recovered within a month.",
+      "tickers": ["LMT", "NOC", "GD", "RTX", "BA", "LHX"],
+      "sources": [
+        { "publisher": "Fortune", "title": "Trump executive order on defense contractors", "url": "https://fortune.com/2026/01/13/trump-executive-order-defense-contractors-rtx-general-dynamics-lockheed-martin-boeing-northrop-grumman-l3-harris/" },
+        { "publisher": "Breaking Defense", "title": "Trump warns defense CEOs about limits on buybacks and pay", "url": "https://breakingdefense.com/2026/01/trump-warns-defense-ceos-to-beware-of-coming-limits-on-share-buybacks-salary/" }
+      ]
+    },
+    {
+      "id": "credit-card-cap",
+      "date": "2026-01-09",
+      "category": "Statement",
+      "title": "Call for a one-year 10% cap on credit card interest",
+      "summary": "In a late-Friday post Trump called for credit card rates to be capped at 10% from January 20. When markets reopened Capital One fell about 6% and Synchrony about 8%, while big banks slipped; a cap would need Congress.",
+      "tickers": ["COF", "SYF", "AXP", "JPM", "C", "BAC"],
+      "sources": [
+        { "publisher": "Axios", "title": "Credit card stocks sink after Trump proposes interest rate cap", "url": "https://www.axios.com/2026/01/12/trump-interest-rate-credit-cards" },
+        { "publisher": "American Banker", "title": "Bank lobby slams Trump's threat to credit card interest", "url": "https://www.americanbanker.com/payments/news/bank-lobby-slams-trumps-devastating-threat-to-credit-card-interest" }
+      ]
+    },
+    {
+      "id": "trumprx-launch",
+      "date": "2026-02-05",
+      "category": "Regulation",
+      "title": "TrumpRx website launches",
+      "summary": "The government's TrumpRx site went live with more than 40 drugs from the first companies to sign pricing deals: AstraZeneca, Eli Lilly, EMD Serono, Novo Nordisk and Pfizer. It refers buyers to drugmakers' own direct-to-consumer sites and offers pharmacy coupons.",
+      "tickers": ["PFE", "LLY", "NVO", "AZN"],
+      "sources": [
+        { "publisher": "Scripps News", "title": "Trump administration launches TrumpRx website", "url": "https://www.scrippsnews.com/politics/the-president/trump-administration-launches-trumprx-website-for-discounted-drugs" },
+        { "publisher": "WTOP / AP", "title": "TrumpRx website for discounted drugs", "url": "https://wtop.com/national/2026/02/trump-administration-to-launch-trumprx-website-for-discounted-drugs/" }
+      ]
+    },
+    {
+      "id": "scotus-tariffs",
+      "date": "2026-02-20",
+      "category": "Tariffs & trade",
+      "market": true,
+      "title": "Supreme Court strikes down emergency tariffs; 10% global tariff follows",
+      "summary": "In a 6–3 ruling the Supreme Court held that the emergency-powers law does not authorize tariffs. Within hours Trump imposed a temporary 10% global tariff under Section 122; Section 232 tariffs on steel, aluminum and autos were unaffected.",
+      "tickers": [],
+      "sources": [
+        { "publisher": "JURIST", "title": "US Supreme Court strikes down Trump tariffs as unlawful", "url": "https://www.jurist.org/news/2026/02/us-supreme-court-strikes-down-trumps-tariffs-as-unlawful/" },
+        { "publisher": "Axios", "title": "Trump imposes global 10% tariff after Supreme Court loss", "url": "https://www.axios.com/2026/02/20/trump-global-tariffs-supreme-court-10-percent" }
+      ]
+    },
+    {
+      "id": "iran-war",
+      "date": "2026-02-28",
+      "category": "Geopolitics",
+      "market": true,
+      "title": "War with Iran begins; the Strait of Hormuz closes",
+      "summary": "Military conflict with Iran broke out on February 28 and shipping through the Strait of Hormuz largely stopped, the largest oil-supply disruption on record according to the IEA. Oil jumped, Exxon hit a record and Northrop Grumman led the S&P 500, while travel stocks fell.",
+      "tickers": ["XOM", "CVX", "COP", "OXY", "NOC", "LMT", "RTX"],
+      "sources": [
+        { "publisher": "Federal Reserve Bank of Dallas", "title": "What the closure of the Strait of Hormuz means for the global economy", "url": "https://www.dallasfed.org/research/economics/2026/0320" },
+        { "publisher": "Swissinfo / Bloomberg", "title": "Defense to airlines: how stocks are reacting to Iran attacks", "url": "https://www.swissinfo.ch/eng/defense-to-airlines%3A-how-stocks-are-reacting-to-iran-attacks/91024167" }
+      ]
+    },
+    {
+      "id": "iran-ceasefire",
+      "date": "2026-04-08",
+      "category": "Geopolitics",
+      "market": true,
+      "title": "U.S.–Iran ceasefire announced",
+      "summary": "Iran and the United States announced a ceasefire, though tanker traffic through Hormuz stayed far below normal and the U.S. began a blockade on April 13. Oil prices stayed well above pre-war levels.",
+      "tickers": ["XOM", "CVX", "COP", "OXY"],
+      "sources": [
+        { "publisher": "Brookings", "title": "From chokepoint to crisis: the Strait of Hormuz and global oil markets", "url": "https://www.brookings.edu/articles/from-chokepoint-to-crisis-the-strait-of-hormuz-and-global-oil-markets/" }
+      ]
+    },
+    {
+      "id": "golden-dome-interceptors",
+      "date": "2026-04-24",
+      "category": "Contract award",
+      "title": "Golden Dome space-interceptor awards",
+      "summary": "The Space Force awarded 12 companies, including SpaceX, Anduril, Lockheed Martin, RTX and Northrop Grumman, prototype contracts worth up to $3.2 billion for Trump's Golden Dome missile-defense plan. SpaceX later won $6.45 billion more in Golden Dome contracts in May.",
+      "tickers": ["LMT", "RTX", "NOC"],
+      "sources": [
+        { "publisher": "Fortune", "title": "SpaceX, Anduril, Lockheed, Raytheon, Northrop win Golden Dome interceptor contracts", "url": "https://fortune.com/2026/04/25/spacex-anduril-lockheed-raytheon-northrop-golden-dome-interceptor-contracts/" },
+        { "publisher": "Bloomberg", "title": "SpaceX, Anduril among companies to win Golden Dome contracts", "url": "https://www.bloomberg.com/news/articles/2026-04-24/spacex-anduril-among-companies-to-win-space-interceptor-deals" }
+      ]
+    },
+    {
+      "id": "dell-go-buy",
+      "date": "2026-05-08",
+      "category": "Statement",
+      "title": "Trump tells people to “go out and buy a Dell”",
+      "summary": "Trump urged people to buy Dell computers, months after Michael and Susan Dell pledged about $6.25 billion to the “Trump Accounts” program; Dell shares rose about 7%. Reports noted his accounts had bought Dell stock beforehand. Sources differ on the setting of the remark.",
+      "tickers": ["DELL"],
+      "sources": [
+        { "publisher": "Euronews", "title": "Dell lands $9.7bn Pentagon contract weeks after Trump said 'go out and buy'", "url": "https://euronews.com/business/2026/05/28/dell-lands-97bn-pentagon-contract-just-weeks-after-trump-said-go-out-and-buy" },
+        { "publisher": "Common Dreams", "title": "Trump and the Dell contract", "url": "https://www.commondreams.org/news/trump-dell-contract" }
+      ]
+    },
+    {
+      "id": "warsh-confirmed",
+      "date": "2026-05-13",
+      "category": "Monetary policy",
+      "market": true,
+      "title": "Senate confirms Kevin Warsh as Fed chair",
+      "summary": "Warsh, Trump's pick to succeed Jerome Powell, was confirmed 54–45. Trump pressed for rate cuts at the next meeting, but inflation had risen to 3.8% and markets saw less than even odds of a cut that year.",
+      "tickers": [],
+      "sources": [
+        { "publisher": "CBS News", "title": "Senate confirms Kevin Warsh as Fed chair", "url": "https://www.cbsnews.com/news/kevin-warsh-senate-confirmation-fed-chair/" },
+        { "publisher": "Fortune", "title": "Kevin Warsh becomes Fed chair", "url": "https://fortune.com/2026/05/13/kevin-warsh-fed-chair-jerome-powell-trump-millionaire-investor-palantir/" }
+      ]
+    },
+    {
+      "id": "quantum-stakes",
+      "date": "2026-05-21",
+      "category": "Government stake",
+      "title": "$2 billion for equity stakes in nine quantum companies",
+      "summary": "Commerce issued letters of intent to put about $2 billion of CHIPS Act money into nine quantum-computing firms in return for minority stakes; roughly $1 billion goes to an IBM quantum foundry and $375 million to GlobalFoundries. D-Wave, Rigetti and Infleqtion were also named.",
+      "tickers": ["IBM", "GFS", "QBTS", "RGTI", "INFQ"],
+      "sources": [
+        { "publisher": "NIST / U.S. Commerce Department", "title": "Letters of intent to 9 companies for $2 billion", "url": "https://nist.gov/news-events/news/2026/05/department-commerce-announces-letters-intent-9-companies-2-billion" },
+        { "publisher": "CTV News", "title": "U.S. to invest in quantum computing firms including IBM in exchange for stakes", "url": "https://www.ctvnews.ca/business/article/us-to-invest-in-quantum-computing-firms-including-ibm-in-exchange-for-stakes/" }
+      ]
+    },
+    {
+      "id": "dell-pentagon",
+      "date": "2026-05-27",
+      "category": "Contract award",
+      "title": "Dell wins a $9.7 billion Pentagon software contract",
+      "summary": "The Defense Department gave Dell Federal Systems a five-year, roughly $9.7 billion deal to consolidate Microsoft licensing across the military, under three weeks after Trump's Dell remark. Pentagon officials said it was competitively bid; Dell rose sharply after hours.",
+      "tickers": ["DELL", "MSFT"],
+      "sources": [
+        { "publisher": "Euronews", "title": "Dell lands $9.7bn Pentagon contract", "url": "https://euronews.com/business/2026/05/28/dell-lands-97bn-pentagon-contract-just-weeks-after-trump-said-go-out-and-buy" },
+        { "publisher": "ITPro", "title": "Pentagon taps Dell for $9.7bn Microsoft licensing deal", "url": "https://www.itpro.com/cloud/cloud-management/pentagon-taps-dell-for-usd9-7bn-microsoft-licensing-deal" }
+      ]
+    },
+    {
+      "id": "boeing-navy",
+      "date": "2026-06-18",
+      "category": "Contract award",
+      "title": "Navy awards Boeing an $880 million training contract",
+      "summary": "The Navy awarded Boeing $880 million for P-8A Poseidon training systems, potentially worth up to $2.2 billion with options. Fact-checkers confirmed that Trump's disclosure shows a Boeing purchase of $250,001–$500,000 dated the same day, while noting timing alone doesn't show a link.",
+      "tickers": ["BA"],
+      "sources": [
+        { "publisher": "IBTimes UK", "title": "Trump portfolio bought up to $500K in Boeing on the same day as $880M Navy deal", "url": "https://www.ibtimes.co.uk/trump-financial-disclosure-boeing-spacex-stock-purchases-1816394" },
+        { "publisher": "Moneywise", "title": "Trump Boeing stock purchase and the Navy contract", "url": "https://moneywise.com/news/top-stories/trump-boeing-stock-purchase-same-day-navy-contract" }
+      ]
+    },
+    {
+      "id": "quantum-orders",
+      "date": "2026-06-22",
+      "category": "Executive order",
+      "title": "Two executive orders on quantum computing",
+      "summary": "One order directs agencies to deploy a research-grade quantum computer by 2028; the other requires federal systems to move to quantum-resistant encryption by the early 2030s. IBM rose about 5% the next day and quantum stocks rallied.",
+      "tickers": ["IBM", "QBTS", "RGTI", "IONQ"],
+      "sources": [
+        { "publisher": "Fortune", "title": "Quantum computing stocks rally on Trump executive orders", "url": "https://fortune.com/2026/06/23/quantum-computing-stocks-rally-trump-executive-orders-2026-ibm-quantinuum-infleqtion-dwave/" }
+      ]
+    },
+    {
+      "id": "defense-minerals-eo",
+      "date": "2026-07-20",
+      "category": "Executive order",
+      "title": "Order pushes Chinese minerals out of defense supply chains",
+      "summary": "Executive Order 14415 sharply limits waivers that let defense contractors source critical minerals and parts from China and other countries of concern, ending most of them from 2027, and requires supply-chain mapping. Domestic rare-earth producers such as MP Materials were seen as beneficiaries.",
+      "tickers": ["MP", "NOC", "LMT", "RTX", "GD"],
+      "sources": [
+        { "publisher": "The White House", "title": "Fact sheet: securing America's defense supply chains", "url": "https://www.whitehouse.gov/fact-sheets/2026/07/fact-sheet-president-donald-j-trump-secures-americas-defense-supply-chains-and-ensures-domestic-acquisition-of-critical-materials/" },
+        { "publisher": "Defense News", "title": "New executive order tightens defense supply chain waiver rules", "url": "https://defensenews.com/news/pentagon-congress/2026/07/20/new-executive-order-tightens-defense-supply-chain-waiver-rules" }
+      ]
+    },
+    {
+      "id": "truth-feed",
+      "date": "2026-08-01",
+      "category": "Corporate deal",
+      "title": "Trump Media starts selling real-time access to Trump's posts",
+      "summary": "Trump Media launched a paid feed that delivers Truth Social posts to institutional clients in milliseconds; that weekend a post about an Iran deal moved markets and DJT shares rose. Critics and Democratic lawmakers raised insider-trading concerns, which the company disputes.",
+      "tickers": ["DJT"],
+      "sources": [
+        { "publisher": "Axios", "title": "Wall Street finds new edge behind Trump's presidential paywall", "url": "https://www.axios.com/2026/08/04/trump-truth-social-feed-trades" },
+        { "publisher": "The Washington Post", "title": "Trump stands to profit by selling fast access to his posts", "url": "https://www.washingtonpost.com/politics/2026/08/01/trump-truth-social-media-insider-trading-posts-feeds-traders/2bb40efc-8d99-11f1-8912-d71e69d679d7_story.html" }
+      ]
+    },
+    {
+      "id": "nvidia-huang",
+      "date": "2026-11-16",
+      "category": "Statement",
+      "title": "Trump backs Nvidia's Jensen Huang after his resignation",
+      "summary": "After Huang resigned as Nvidia CEO amid reports about his ties to a woman suspected of spying for China, Trump said Huang had not endangered national security and that he wouldn't mind his return. Nvidia erased its early losses that day.",
+      "tickers": ["NVDA"],
+      "sources": [
+        { "publisher": "Mitrade", "title": "Nvidia stock moves as Trump takes a position on Jensen Huang", "url": "https://www.mitrade.com/insights/news/live-news/article-3-2257424-20261117" },
+        { "publisher": "The Standard / CNBC", "title": "Trump accounts traded Nvidia as Huang gained White House access", "url": "https://www.thestandard.com.hk/world/article/348818/Trump-accounts-traded-up-to-975-million-in-Nvidia-as-Huang-gained-White-House-access" }
+      ]
+    },
+    {
+      "id": "nvidia-stake-idea",
+      "date": "2026-11-24",
+      "category": "Statement",
+      "title": "Trump floats a government stake in Nvidia",
+      "summary": "In an interview, Trump said the government could take an Intel-style equity stake in Nvidia, calling it “probably not too late.” No proposal or negotiation had been announced; a 10% stake would be worth several hundred billion dollars.",
+      "tickers": ["NVDA"],
+      "sources": [
+        { "publisher": "24/7 Wall St.", "title": "Trump floats an Intel-style Nvidia stake", "url": "https://247wallst.com/investing/2026/11/25/trump-floats-an-intel-style-nvidia-stake-10-would-cost-the-government-375-billion" },
+        { "publisher": "The Motley Fool", "title": "Trump floated the idea of the government buying a stake in Nvidia", "url": "https://fool.com/investing/2026/11/27/donald-trump-just-floated-idea-government-buy-stake-in-nvidia-wouldnt-fix-biggest-flaw" }
+      ]
+    }
+  ]
+}
