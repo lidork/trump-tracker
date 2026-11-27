@@ -95,7 +95,7 @@ export default function Timeline() {
     if (!data || !summary || !hash) return;
     // wait a frame so the cards (and the chart above them) have rendered before scrolling
     const id = decodeURIComponent(hash.slice(1));
-    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 300);
     return () => clearTimeout(t);
   }, [data, summary, hash]);
   const numbered = useMemo(() => (data ? data.events.map((e, i) => ({ ...e, n: i + 1 })) : []), [data]);
