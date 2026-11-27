@@ -245,7 +245,7 @@ for (const [sym, a] of byTicker) {
     prices: s.filter(([d]) => d >= start),
     events: events.filter((e) => e.tickers.includes(sym)).map((e) => {
       const r = e.related.find((x) => x.t === sym);
-      return { id: e.id, date: e.date, title: e.title, category: e.category, summary: e.summary, sources: e.sources, coverage: e.coverage, before: r.before, onDay: r.onDay, after: r.after, ratio: r.ratio, move: r.move };
+      return { id: e.id, date: e.date, title: e.title, category: e.category, summary: e.summary, sources: e.sources, coverage: e.coverage, auto: !!e.auto, before: r.before, onDay: r.onDay, after: r.after, ratio: r.ratio, move: r.move };
     }),
   }, false);
 }

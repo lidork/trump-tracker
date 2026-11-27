@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Scatter, Tooltip, XAxis, YAxis } from 'recharts';
-import { EventSources } from './Timeline.jsx';
+import { AutoTag, EventSources } from './Timeline.jsx';
 import { useJSON, useSummary } from '../lib/data.js';
 import { date, money, monthLabel, pct, range, typeLabel } from '../lib/format.js';
 
@@ -104,7 +104,7 @@ export default function Stock() {
           <div className="evt-mini-list">
             {data.events.map((e, i) => (
               <div key={e.id} className="evt-mini">
-                <div className="evt-meta"><span className="evt-dot sm">{i + 1}</span><b>{date(e.date)}</b><span className="evt-cat">{e.category}</span></div>
+                <div className="evt-meta"><span className="evt-dot sm">{i + 1}</span><b>{date(e.date)}</b><span className="evt-cat">{e.category}</span>{e.auto && <AutoTag />}</div>
                 <h3><Link to={`/timeline#${e.id}`}>{e.title}</Link></h3>
                 <p>{e.summary}</p>
                 <div className="evt-stats">

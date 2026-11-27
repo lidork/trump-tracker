@@ -222,3 +222,4 @@ tbody tr:hover td { background: color-mix(in srgb, var(--surface-2) 60%, transpa
 .evt-stats > div { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; font-size: 12.5px; }
 .evt-stats b { font-weight: 600; }
 @media (max-width: 700px) { .evt-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.evt-auto { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 99px; color: var(--warn); background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent); cursor: help; }

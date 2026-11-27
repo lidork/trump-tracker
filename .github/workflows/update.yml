@@ -10,6 +10,10 @@ on:
         description: 'Re-parse filings processed by an older parser version'
         type: boolean
         default: false
+      discover:
+        description: 'Run the timeline event discovery now (normally weekly)'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths-ignore: ['**.md']
@@ -60,6 +64,17 @@ jobs:
       - name: Build site data (prices, matching, totals)
         run: node scripts/build.mjs
 
+      # weekly: Claude + web search look for new presidential actions for the Timeline
+      - name: Find new presidential actions (weekly)
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/discover-events.mjs ${{ inputs.discover && '--force' || '' }}
+
+      - name: Rebuild site data with new events
+        if: hashFiles('.discover-issue.md') != ''
+        run: node scripts/build.mjs --no-prices
+
       - name: Save caches
         if: always()
         uses: actions/cache/save@v6
@@ -73,13 +88,20 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/filings data/filings.json data/reference
+          git add data/filings data/filings.json data/reference data/events.json
+          [ -f data/events-state.json ] && git add data/events-state.json
           if git diff --cached --quiet; then
-            echo "No new filings."
+            echo "No data changes."
           else
-            git commit -m "data: update filings $(date -u +%Y-%m-%d)"
+            git commit -m "data: update filings and events $(date -u +%Y-%m-%d)"
             git push
           fi
+
+      - name: Open an issue to review new timeline events
+        if: hashFiles('.discover-issue.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "New timeline events to review ($(date -u +%Y-%m-%d))" --body-file .discover-issue.md
 
       - name: Open issues for filings that need review
         env:

@@ -8,3 +8,5 @@ data/prices/
 *.log
 .claude/settings.local.json
 *.traineddata
+.discover-report.json
+.discover-issue.md

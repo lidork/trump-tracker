@@ -19,6 +19,10 @@ function Flow({ w }) {
 
 const Move = ({ m, k = 'd5' }) => (m?.[k] == null ? <span className="muted">—</span> : <span className={m[k] >= 0 ? 'buy' : 'sell'}>{pct(m[k])}</span>);
 
+export const AutoTag = () => (
+  <span className="evt-auto" title="Found and summarized automatically from news coverage and the Federal Register. Check the linked sources.">Added automatically</span>
+);
+
 export function EventSources({ sources }) {
   return (
     <div className="evt-sources">
@@ -37,7 +41,7 @@ function EventCard({ e, n, coverTo }) {
     <article className="evt" id={e.id}>
       <div className="evt-rail"><span className="evt-dot">{n}</span></div>
       <div className="evt-body card">
-        <div className="evt-meta"><b>{date(e.date)}</b><span className="evt-cat">{e.category}</span></div>
+        <div className="evt-meta"><b>{date(e.date)}</b><span className="evt-cat">{e.category}</span>{e.auto && <AutoTag />}</div>
         <h3>{e.title}</h3>
         <p>{e.summary}</p>
 

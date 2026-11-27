@@ -36,6 +36,11 @@ export default function About() {
         security over the whole disclosure period (“vs. usual”). It also shows the security's price change over the next five trading days.
         Market-wide events are compared with all trading and with the S&amp;P 500. The list is curated, not exhaustive.
       </p>
+      <p>
+        Each week new events are found automatically: the Federal Register's list of presidential documents and the week's news are reviewed by an AI model (Claude),
+        which writes a short summary for anything that affected specific companies or the market. Its proposals are checked by code before publishing (dates, real tickers,
+        and source links that must come from the search results), and they are marked “Added automatically” until reviewed. Always check the linked sources.
+      </p>
       <h2>Caveats</h2>
       <ul>
         <li>Accounts are managed by third parties; trades are not necessarily directed by the President.</li>

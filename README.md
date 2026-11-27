@@ -43,7 +43,25 @@ deals, contract awards and statements, each with a short summary, related ticker
 links. The build (`scripts/build.mjs`) compares every event with the disclosed trades: activity in
 the related tickers 30 days before / same day / 30 days after, versus the account's usual 30-day
 volume, plus the price move afterwards. Results feed the Timeline tab and each stock page.
-New events are added by hand: append an entry (id, date, category, title, summary, tickers,
+### Automatic discovery (weekly)
+
+`scripts/discover-events.mjs` runs inside the daily workflow but only does work once a week. It
+reads the Federal Register's list of presidential documents for the window, then asks Claude
+(Opus 5.5 with web search) to find actions that moved specific companies or the market and to
+record them in the events format. The script then checks every proposal: the date must fall in the
+window, tickers must be real listings, every source URL must be one that actually appeared in the
+search results or the Federal Register list, and near-duplicates of existing events are dropped.
+Accepted events are added with `"auto": true` (shown as "Added automatically" on the site) and a
+GitHub issue lists them for review.
+
+- Needs a repository secret `ANTHROPIC_API_KEY`; without it the step is skipped.
+- Run it on demand: Actions → "Update data and deploy" → Run workflow → tick "discover".
+- To remove an event, delete it from `data/events.json` and add its `id` and URLs to
+  `data/events-rejected.json` so it isn't found again. Remove `"auto": true` to mark it reviewed.
+- Test the checks without an API key: `DISCOVER_MOCK=mock.json node scripts/discover-events.mjs --force --dry-run`
+  where `mock.json` is `{ "events": [...], "seenUrls": [...] }`.
+
+You can still add events by hand: append an entry (id, date, category, title, summary, tickers,
 sources; `market: true` for market-wide events) and push.
 
 ## Local development
