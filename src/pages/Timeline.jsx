@@ -92,10 +92,12 @@ export default function Timeline() {
   const [onlyTraded, setOnlyTraded] = useState(false);
   const { hash } = useLocation();
   useEffect(() => {
-    if (!data || !hash) return;
-    const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-    if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-  }, [data, hash]);
+    if (!data || !summary || !hash) return;
+    // wait a frame so the cards (and the chart above them) have rendered before scrolling
+    const id = decodeURIComponent(hash.slice(1));
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+    return () => clearTimeout(t);
+  }, [data, summary, hash]);
   const numbered = useMemo(() => (data ? data.events.map((e, i) => ({ ...e, n: i + 1 })) : []), [data]);
   const cats = useMemo(() => ['All', ...new Set(numbered.map((e) => e.category))], [numbered]);
   const shown = numbered.filter((e) => (cat === 'All' || e.category === cat) && (!onlyTraded || hasTrades(e) || e.market)).reverse();
