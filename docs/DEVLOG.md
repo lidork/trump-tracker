@@ -106,4 +106,6 @@ log showed the artifact finalized at 03:40:34.40 and the deploy step listing art
 later and finding none, so GitHub's artifact list lags the upload sometimes (the same error as on
 Nov 27, which a version bump only appeared to fix). The deploy step now retries once after 30 seconds.
 The Nov 29 failure was unrelated: GitHub never started a job for that run (no jobs, no logs).
-Neither failure lost data: the Dec 3 filing was committed and deployed by the Dec 3–6 runs.
+Neither failure lost data; each skipped only that day's price refresh. (The Dec 3 "update filings"
+commit was the weekly refresh of the listings file, which succeeded from GitHub for once. OGE has posted
+no report since Nov 9.)
