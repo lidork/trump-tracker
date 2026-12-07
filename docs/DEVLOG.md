@@ -98,3 +98,12 @@ review issue. Tested with sample data (invented links, duplicates, bad dates, fa
 Switched off before first use, since disclosures arrive irregularly and a weekly cadence doesn't fit;
 documented as an optional upgrade in `docs/upgrades/event-discovery.md`, with the suggestion to trigger
 it from new filings instead.
+
+## 2026-12-07: intermittent deploy failures
+
+The Dec 7 scheduled run failed at `deploy-pages`: "No artifacts named github-pages were found". The
+log showed the artifact finalized at 03:40:34.40 and the deploy step listing artifacts 0.2 seconds
+later and finding none, so GitHub's artifact list lags the upload sometimes (the same error as on
+Nov 27, which a version bump only appeared to fix). The deploy step now retries once after 30 seconds.
+The Nov 29 failure was unrelated: GitHub never started a job for that run (no jobs, no logs).
+Neither failure lost data: the Dec 3 filing was committed and deployed by the Dec 3–6 runs.

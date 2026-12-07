@@ -125,6 +125,10 @@ Method, per-stock and per-sector. `scripts/postbuild.mjs` writes a real `index.h
 - **Amount totals are estimates**: OGE discloses ranges only.
 - **Timeline is curated by hand** and not exhaustive. 2025 events show almost no overlaps because
   that year's trading was mostly bonds.
+- **Deploy race on GitHub's side**: occasionally the Pages deploy step can't see the artifact uploaded a
+  moment earlier ("No artifacts named github-pages"). The workflow retries the deploy once after
+  30 seconds. If a run still fails, re-run it from the Actions tab; nothing is lost, the next daily run
+  deploys everything anyway.
 - **Deep links redirect** to a trailing slash (`/stock/AAPL` → `/stock/AAPL/`). Harmless.
 - **The reference listings refresh** is usually blocked from GitHub's servers; the committed copy
   (Nov 26 2026) is used. New IPOs won't match until it's refreshed from a machine where it works:
